@@ -1,0 +1,2 @@
+# Pilah on macOS
+One person reviewing personal files at a desk, in daylight or at night. Follow system appearance. A softly tinted blue-grey source rail, plain grouped lists, SF typography and indigo selection keep paths legible. Green marks a completed comparison or review. A stack of two offset sheets identifies the utility. Let the OS render focus, menus and window behavior. Position the loose copy first and label comparison folders consistently.

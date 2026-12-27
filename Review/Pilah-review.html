@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Pilah · Duplicate review</title>
+<style>
+:root{color-scheme:light dark;--back:#f5f6fc;--panel:#fff;--text:#1a1c30;--sub:#575d72;--accent:#4938bf;--line:#d9ddea;--soft:#eeecff;--safe:#09674c;--orange:#9b4807;--warn:#fff4df;--solid:#5140ce;--rule:#e6e9f1}
+@media(prefers-color-scheme:dark){:root{--back:#171822;--panel:#212330;--text:#f2f1fc;--sub:#bac1d8;--accent:#c1baff;--line:#404558;--soft:#34325d;--safe:#6edbb1;--orange:#ffcd84;--warn:#403222;--rule:#373b49}}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--text);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(100% - 40px,1024px);margin:auto}
+header,.bar,.actions,.file,.line{display:flex;gap:12px;align-items:center}header{height:75px;border-bottom:1px solid var(--line)}header b{font-size:21px}header span{margin-left:auto;font-size:13px}
+a{color:var(--accent);text-underline-offset:3px}h1,h2,h3{letter-spacing:-.025em;line-height:1.2;margin:0}h1{font-size:clamp(29px,4.2vw,42px);max-width:810px;margin-top:38px}h2{font-size:25px;margin-top:38px}h3{font-size:19px}p{max-width:76ch;margin:10px 0 18px}
+.small,header span,aside,footer{font-size:13px;color:var(--sub)}.intro{font-size:17px;color:var(--sub)}button{font:inherit;font-size:14px;font-weight:550;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer}
+button:hover{background:var(--soft)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button.primary{background:var(--solid);border-color:var(--solid);color:white}button.primary:hover{background:#4131aa}button:disabled{opacity:.56;cursor:default}button.text{border:0;color:var(--accent);background:none;padding:5px 4px}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #191e4408;margin-top:14px}
+.bar{padding:13px 19px;justify-content:space-between;background:var(--soft);font-weight:600;font-size:14px;flex-wrap:wrap}
+.work{display:grid;grid-template-columns:248px 1fr}.left{padding:14px;border-right:1px solid var(--line)}.left button{display:block;width:100%;text-align:left;margin:4px 0;border:1px solid transparent;padding:12px 10px}.left button[aria-pressed=true]{background:var(--soft);color:var(--accent)}small,code{display:block;font-size:12px;color:var(--sub);line-height:1.5;margin-top:4px;overflow-wrap:anywhere}code{font-family:ui-monospace,Menlo,monospace}
+#detail{padding:24px;min-width:0}#detail p{font-size:14px;color:var(--sub)}.file{border-top:1px solid var(--rule);padding:15px 0;flex-wrap:wrap}.file div{overflow-wrap:anywhere;flex:1;min-width:145px}.file span{color:var(--safe);font-size:13px;font-weight:600}.file label{display:flex;align-items:center;cursor:pointer;font-size:14px}input{accent-color:var(--solid);width:17px;height:17px;margin-right:8px}
+.actions{flex-wrap:wrap;justify-content:flex-end;border-top:1px solid var(--line);padding-top:18px}.actions .text{margin-right:auto}
+.line{justify-content:space-between;flex-wrap:wrap;margin-top:34px}.line h2{margin:0}#feedback{color:var(--safe);font-size:14px;padding:11px 19px;border-top:1px solid var(--line)}#feedback:empty{display:none}
+details{padding:18px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}summary b{color:var(--accent);font-size:13px;margin:0 10px 0 4px}details p{margin:10px 0 8px}details p:last-of-type{color:var(--sub)}.tag{color:var(--orange);background:var(--warn);padding:3px 6px;border-radius:5px}
+ol,ul{padding-left:23px;max-width:88ch}li{margin:7px 0}footer{margin-top:38px;padding:20px 0 38px;border-top:1px solid var(--line)}
+dialog{max-width:min(570px,92vw);border-radius:15px;border:1px solid var(--line);padding:24px;background:var(--panel);color:var(--text)}dialog::backdrop{background:#13162c7a}dialog h2{margin:0;font-size:22px}dialog li{overflow-wrap:anywhere}dialog small{font-size:13px}
+@media(max-width:720px){.work{grid-template-columns:1fr}.left{display:flex;overflow:auto;border-bottom:1px solid var(--line);border-right:0;padding:8px}.left button{min-width:142px;font-size:13px;padding:8px}#detail{padding:16px}.actions{gap:8px}header span{font-size:12px}.bar{gap:4px}header,main,footer{width:calc(100% - 28px)}.actions .text{margin-right:0}}
+@media print{.demo,button,.line a{display:none}details{break-inside:avoid}:root{--back:#fff;--text:#111;--sub:#333;--accent:#4938bf;--warn:#fff4df;--orange:#9b4807}body{background:var(--back)}}
+</style></head>
+<body><header><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#594ad9"/><rect x="9" y="8" width="16" height="21" rx="3" transform="rotate(-12 17 19)" fill="#c1bcff"/><rect x="15" y="11" width="16" height="21" rx="3" transform="rotate(8 23 21)" fill="white"/><path d="M19 21l3 3 5-6" stroke="#5140ce" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg><b>Pilah</b><span>macOS · v1.1 · Product review</span></header>
+<main>
+<h1>What happens after “Mark reviewed”?</h1>
+<p class="intro">Today the checkmark means you’ve looked at the whole group. All copies stay where they are. The next version should let you decide which copies to keep and show what happens next.</p>
+<p>In a four-group test, marking the second group left the same four groups and 10 KB on screen. With <strong>Unreviewed</strong> on, the count dropped to three and selection jumped back to the first group. Zero bytes were freed in either case.</p>
+<div class="line"><h2>Try a clearer workflow</h2><a href="#findings">Jump to the findings ↓</a></div>
+<p class="small">Interactive proposal · Fictional examples only. This page cannot read or change your files. Refresh to reset.</p>
+<section class="demo" aria-label="Simulated review">
+<div class="bar"><span id="count"></span><button type="button" id="review">Review selection</button></div>
+<div class="work"><nav id="list" class="left" aria-label="Example groups"></nav><div id="detail"></div></div>
+<div role="status" id="feedback"></div></section>
+<dialog id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">Check the selected copies</h2><div id="summary"></div>
+<p class="small">Simulation only. In Pilah, the next step would verify each selected file and its surviving copy again. Moving a file to Trash does not immediately free disk space.</p>
+<div class="actions"><button id="back" autofocus>Back</button><button class="primary" id="simulate">Simulate Move to Trash</button></div></dialog>
+<h2 id="findings">Review findings</h2>
+<p>Two issues directly affect review decisions. The rest affect clarity, speed or confidence. Open any row for evidence and a proposed fix.</p>
+<details open><summary><b class="tag">High</b>Review status leaves the decision unclear</summary>
+<p>The default view keeps the same group visible. The small checkmark and Undo review button are the main feedback. With Unreviewed on, the selected group vanishes and the first remaining row becomes active. Finishing the queue shows “No results.” Switching categories clears search and the filter.</p>
+<p><strong>Change</strong> · Show a review queue with a stable next row, progress and immediate Undo. Offer Keep all, Skip and Add to cleanup. Keep existing review marks as “Previously reviewed” and never convert them into permission to remove anything.</p><code>Sources/Model.swift 97–108, 149–184 · Sources/Details.swift 138–150 · Sources/Pilah.swift 214–224 · Sources/Window.swift 90–98</code></details>
+<details open><summary><b class="tag">High</b>Read failures can look like a completed comparison</summary>
+<p>A missing comparison folder yielded one read issue, four loose files and zero groups. The global banner warns of partial results, but a file with no match still gets the same message as a complete search. The app records issues by path and does not retain a reason for each item. A file can also change after a scan.</p>
+<p><strong>Change</strong> · Distinguish “No match in scanned locations” from “Comparison incomplete” and “File changed.” Show the affected scope, reason and retry action. Block cleanup for uncertain groups. Revalidate at the moment of action.</p><code>Sources/Scanner.swift 161–174, 201–224, 321–341 · Sources/Details.swift 129–134 · Sources/Window.swift 70–80</code></details>
+<details><summary><b>Medium</b>Extra copies, selection size and free space need separate labels</summary>
+<p>Two reference files with no loose copies still contributed 13 bytes of extra size in a test. This measures repeated bytes even when both copies should be protected. The loose-file header also has help text about extra copies. Changing filters affects the totals.</p>
+<p><strong>Change</strong> · Show matched bytes, selected bytes and actual results separately. Reference-only groups should contribute zero to the cleanup queue. Never treat a filtered total, hard link or APFS clone as guaranteed savings.</p><code>Sources/Scanner.swift 135–143 · Sources/Model.swift 122–130 · Sources/Pilah.swift 104–112</code></details>
+<details><summary><b>Medium</b>The file you searched for may not be the file shown</summary>
+<p>The list searches every path, then displays the first loose file sorted by path. Searching “Archived 3” returned “File 3.txt” with no visible match in the row. The Newest sort uses that same representative. Jumping from a loose file to its group also clears the search.</p>
+<p><strong>Change</strong> · Highlight the matching path, sort by the newest member or specify the sort basis, and preserve a Back destination with prior filters and selection. Avoid calling the first file an original.</p><code>Sources/Scanner.swift 137–149 · Sources/Model.swift 58–76, 149–160, 180–185 · Sources/Pilah.swift 165–189</code></details>
+<details><summary><b>Medium</b>Photos, video and PDF previews lack context</summary>
+<p>Only the representative thumbnail can be enlarged. Images, video and PDFs use a system thumbnail. Unsupported items can enlarge to another icon. Each copy already has a useful path, modified date and a Finder shortcut.</p>
+<p><strong>Change</strong> · Preserve one preview for identical content, with thumbnails in photo rows. Add dimensions, duration or page count where available. Give a clear fallback when only an icon is available. Put the two paths and protection status above the fold.</p><code>Sources/Details.swift 38–52, 56–80, 93–120 · Sources/Window.swift 117–126</code></details>
+<details><summary><b>Medium</b>Scan scope is hard to predict before first launch</summary>
+<p>Scanning begins immediately. The source folder’s direct files count as loose. By default its subfolders serve as references, along with Documents, Pictures, Movies and Music. Groups entirely within references require a separate option. Hidden items, Photos libraries, cloud placeholders and various development folders can be skipped.</p>
+<p><strong>Change</strong> · Show the scope in one line with Edit, explain what is protected and show skipped folder categories. Offer a quick scan and a deeper comparison. Preserve the last successful result while refreshing and label it with the scan time.</p><code>Sources/Window.swift 138–145 · Sources/Details.swift 178–219 · Sources/Scanner.swift 181–183, 234–268, 275–284</code></details>
+<details><summary><b>Medium</b>Large collections need a responsiveness check</summary>
+<p>Disk work is off the main thread. Filtering and sorting every keystroke, counting sizes, and checking all group members on review still run on the UI thread. These are scaling risks. No production slowdown was measured.</p>
+<p><strong>Change</strong> · Test 10,000 and 100,000 items, very large groups, and external disks. Cache section totals, cancel outdated searches and keep final file checks asynchronous. Test read errors and cancellation during a large comparison.</p><code>Sources/Model.swift 86–108, 119–161, 167–178, 210–235 · Sources/Scanner.swift 285–341</code></details>
+<details><summary><b>Medium</b>Important state needs clearer keyboard and accessibility feedback</summary>
+<p>Small text, icon-only controls, long paths and a fixed-width rail leave limited space in compact windows. The shortcut for review is easy to miss. Folder removal controls share the same accessible name. The light and dark test views both rendered. VoiceOver and high-contrast behavior need live verification.</p>
+<p><strong>Change</strong> · Give each action a file-specific name, announce the outcome and progress, surface keyboard commands in the Review menu and support resizing columns. Test Space and arrow keys inside search and when focus returns from a sheet.</p><code>Sources/Pilah.swift 52–94, 163–189 · Sources/Details.swift 67–74, 146–150, 191–195 · Sources/Window.swift 100–113, 148–153</code></details>
+<details><summary><b>Low</b>Review history is hard to interpret across scans</summary>
+<p>Group IDs use the data digest, member paths and roles. A renamed or added copy can make a group reappear. The Reviewed category is built from current results. An entry that disappears from the current scan is no longer listed there.</p>
+<p><strong>Change</strong> · Explain “Copies changed since last review” and show when the last decision was made. Preserve old marks separately from new choices. Never carry a cleanup selection into a changed group.</p><code>Sources/Scanner.swift 144–158 · Sources/Model.swift 109–114, 163–178</code></details>
+<h2>Moving a copy to Trash</h2>
+<p>Feasible in the Mac app using Apple’s <a href="https://developer.apple.com/documentation/foundation/filemanager/trashitem%28at%3Aresultingitemurl%3A%29">FileManager.trashItem</a>. The current app is read-only. This proposed feature needs an explicit change to the product’s read-only promise before release.</p>
+<ol>
+<li><strong>Protect organized copies.</strong> Start with single local loose copies that have an accessible, independent reference. Never preselect anything. Protect every reference. For loose-only groups, keep at least one verified survivor. Exclude hard links, symlinks, sync locations and uncertain volumes from the initial release.</li>
+<li><strong>Make the target unmistakable.</strong> Show every full path to be moved, the remaining path and the size. Do not infer intent from a review mark or a filename. Alert the user when tags, permissions or other metadata differ. Block moves when unique resource data could be lost.</li>
+<li><strong>Require a deliberate confirmation.</strong> Default to Cancel. Recheck file identities, paths, access and exact contents for both sides immediately before moving. Invalidate stale selections on rescan. Stop on unexpected changes. Never fall back to permanent deletion.</li>
+<li><strong>Report what actually happened.</strong> Use the returned Trash location, handle failures individually, refresh affected groups and offer Show in Trash. Support undo only when the trashed item is still available and its original location is free. Never overwrite a replacement. The app should never empty Trash. See <a href="https://support.apple.com/en-lk/guide/mac-help/mchlp1093/mac">Apple’s recovery guidance</a>.</li>
+</ol>
+<h2>What to ship first</h2>
+<p><strong>First</strong> · Clarify review outcomes and incomplete scans. <strong>Next</strong> · Ship a protected, single-file Move to Trash action after safety tests. <strong>Later</strong> · Add a batch queue like the example, metadata previews and scan performance improvements.</p>
+<p>Before enabling file moves, test the last-copy guard, stale files, missing references, overlapping roots, synced folders, name collisions, partial batch failures, denied access, unavailable Trash, restart and undo. Use disposable local fixtures. Verify the original data and every protected copy after each case.</p>
+<h2>What was verified</h2>
+<p>Both existing test programs passed on isolated fixtures. Additional checks reproduced queue navigation, filter resets, review persistence, stale-file rejection, search by reference, partial scans and reference-only size accounting. The installed executable matched the local build. Light and dark views were checked at two window sizes.</p>
+<p>Keep the local scan, file identity checks, SHA-256 plus byte comparison, hard-link handling, cancellation, English UI and Finder fallback. Checks confirm matching data bytes. Tags, resource forks, usage and business value need separate consideration.</p>
+<p class="small">Source-based UX assessment on a 0–4 scale · Accessibility 2 · Performance 3 · Appearance 3 · macOS conventions 3 · Adaptivity 2. These are review judgments, not benchmark scores. No real Trash operation, live VoiceOver test or full-scale disk benchmark was run.</p>
+</main><footer>Pilah 1.1 · Independent review document. All demo selections are temporary and disappear on reload.</footer>
+<script>
+const groups=[
+ {title:'Workshop photos',size:4,files:[['Workshop 2.jpg','Downloads'],['Workshop.jpg','Pictures / Events',true]]},
+ {title:'Project brief',size:12,files:[['Brief.pdf','Desktop'],['Brief (1).pdf','Downloads'],['Approved.pdf','Documents / Client',true]]},
+ {title:'Interview clip',size:65,files:[['Take 02.mov','Downloads'],['Take 02 copy.mov','Desktop']]}
+];
+const get=id=>document.getElementById(id);
+let active=0,decisions=groups.map(()=>({status:'To review',picks:[]})),previous=null;
+function totals(){
+ const items=[];groups.forEach((g,i)=>{if(decisions[i].status==='Selected')decisions[i].picks.forEach(j=>items.push({g,i,j}))});
+ return {items,bytes:items.reduce((s,t)=>s+t.g.size,0)}
+}
+function filePath(f){return '~/'+f[1].replaceAll(' / ','/')+'/'+f[0]}
+function historySave(){previous=JSON.stringify({decisions,active})}
+function tell(text){
+ const b=get('feedback');b.textContent=text+' ';
+ if(previous){const btn=document.createElement('button');btn.className='text';btn.textContent='Undo';btn.onclick=()=>{const s=JSON.parse(previous);decisions=s.decisions;active=s.active;previous=null;draw();tell('Restored the previous demo decision.')};b.append(btn)}
+}
+function decide(status,picks=[]){
+ historySave();
+ const name=groups[active].title;
+ decisions[active]={status,picks};
+ const next=[...groups.keys()].map(i=>(i+active+1)%groups.length).find(k=>decisions[k].status==='To review');
+ if(next!==undefined)active=next;
+ draw();tell(name+' · '+(status==='Selected'?'Added to cleanup. Nothing moved.':status==='Kept'?'All copies kept.':'Skipped for later.'))
+}
+function draw(){
+ const {items,bytes}=totals();
+ const remaining=decisions.filter(d=>d.status==='To review').length;
+ const later=decisions.filter(d=>d.status==='Later').length;
+ get('count').textContent=(remaining?remaining+' of '+groups.length+' left to review':'Review queue complete')+(later?' · '+later+' skipped':'');
+ get('review').textContent='Review selection ('+items.length+' · '+bytes+' MB)';
+ get('review').disabled=!items.length;
+ get('list').innerHTML=groups.map((g,i)=>'<button aria-pressed="'+(i===active)+'">'+g.title+'<small>'+decisions[i].status+' · '+g.files.length+' copies</small></button>').join('');
+ [...get('list').children].forEach((btn,i)=>btn.onclick=()=>{active=i;draw()});
+ const g=groups[active], d=decisions[active],done=d.status==='Demo complete';
+ get('detail').innerHTML='<h3>'+g.title+'</h3><p>'+g.files.length+' identical files · '+g.size+' MB each. '+(done?'Simulation finished. All sample files are unchanged.':g.files.some(f=>f[2])?'Reference copies are protected.':'Keep at least one copy.')+'</p>'+
+ g.files.map((f,j)=>'<div class="file"><div><strong>'+f[0]+'</strong><small>~/'+f[1]+'</small></div>'+(f[2]?'<span>Protected copy</span>':done?'<span>Unchanged</span>':'<label><input type="checkbox" value="'+j+'" aria-label="Select '+f[0]+'" '+(d.picks.includes(j)?'checked':'')+'>Select for cleanup</label>')+'</div>').join('')+
+ (done?'<button id="reset">Review again</button>':'<div class="actions"><button class="text" id="skip">Skip</button><button id="keep">Keep all</button><button class="primary" id="queue">Add to cleanup</button></div>');
+ if(done){get('reset').onclick=()=>{historySave();decisions[active]={status:'To review',picks:[]};draw();tell('Group reopened.')};return}
+ const boxes=[...get('detail').querySelectorAll('input')];
+ function selected(){return boxes.filter(b=>b.checked).map(b=>+b.value)}
+ function update(){
+    const count=selected().length;
+    boxes.forEach(b=>b.disabled=!b.checked && count>=g.files.length-1);
+    const changed=JSON.stringify(selected())!==JSON.stringify(d.picks);
+    get('review').disabled=!items.length || changed;
+    get('review').title=changed?'Finish this group first':'';
+    get('queue').disabled=!count || count>=g.files.length;
+    get('queue').textContent=(d.status==='Selected'?'Update selection':'Add to cleanup')+(count?' ('+count+')':'');
+ }
+ boxes.forEach(b=>b.onchange=update);
+ get('skip').onclick=()=>decide('Later');
+ get('keep').onclick=()=>decide('Kept');
+ get('queue').onclick=()=>{const picks=selected();if(picks.length&&picks.length<g.files.length)decide('Selected',picks)};
+ update();
+}
+get('review').onclick=()=>{
+ const {items,bytes}=totals();
+ if(!items.length)return;
+ get('summary').innerHTML='<p>'+items.length+' selected · '+bytes+' MB</p><ul>'+items.map(({g,i,j})=>'<li><b>'+filePath(g.files[j])+'</b><small>Keeping '+g.files.filter((_,k)=>!decisions[i].picks.includes(k)).map(filePath).join(', ')+'</small></li>').join('')+'</ul>';
+ get('confirm').showModal()
+};
+get('back').onclick=()=>get('confirm').close();
+get('simulate').onclick=()=>{
+ historySave();get('confirm').close();
+ decisions=decisions.map(d=>d.status==='Selected'?{status:'Demo complete',picks:[]}:d);
+ draw();tell('Simulation complete. No files were moved or deleted.')
+};
+draw();
+</script></body></html>

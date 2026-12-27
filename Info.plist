@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Pilah</string>
+<key>CFBundleDisplayName</key><string>Pilah</string>
+<key>CFBundleExecutable</key><string>Pilah</string>
+<key>CFBundleIconFile</key><string>Pilah</string>
+<key>CFBundleIdentifier</key><string>local.nathan.pilah</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>2.0</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string></array>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSDownloadsFolderUsageDescription</key><string>Pilah compares files in Downloads locally to find exact duplicates. Only confirmed copies can move to Trash.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Pilah checks Desktop files for identical copies and moves only copies you confirm to Trash.</string>
+<key>NSDocumentsFolderUsageDescription</key><string>Pilah compares local files in Documents and moves only confirmed loose copies to Trash.</string>
+</dict></plist>

@@ -1,0 +1,28 @@
+# macOS and editor state
+.DS_Store
+.AppleDouble
+._*
+*.swp
+xcuserdata/
+*.xcuserstate
+
+# Swift builds, app bundles, backups, generated test media and diagnostics
+.build/
+.swiftpm/
+DerivedData/
+*.app/
+*.dSYM/
+*.xcresult/
+*.log
+*.dmg
+*.pkg
+
+# Local settings and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
